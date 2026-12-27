@@ -4,6 +4,8 @@ A Windows desktop app that runs AI chat, image, video and 3D models on my own PC
 
 ![The Create screen, with tabs for image, edit, 3D and video](images/create.png)
 
+![The Chat screen, using a model that runs on the PC](images/chat.png)
+
 ## What it does
 
 - **Chat** with a local model through [Ollama](https://ollama.com)
