@@ -2,6 +2,8 @@
 
 A Windows desktop app that runs AI chat, image, video and 3D models on my own PC, in one window. No cloud services or API keys.
 
+![The Create screen, with tabs for image, edit, 3D and video](images/create.png)
+
 ## What it does
 
 - **Chat** with a local model through [Ollama](https://ollama.com)
@@ -41,5 +43,5 @@ I chose the features, set up the models, tested the app and worked through the p
 ## Run it
 
 1. Run `setup.bat` once.
-2. For chat, run `ollama pull qwen3.5:9b`.
+2. For chat, download a model with Ollama, for example `ollama pull qwen3.5:9b`. Any chat model you've downloaded works.
 3. Open `Start AI Studio.bat`.
