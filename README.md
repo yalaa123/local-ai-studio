@@ -16,6 +16,15 @@ A Windows desktop app that runs AI chat, image, video and 3D models on my own PC
 - **Phone access** over home Wi-Fi, protected by a PIN
 - Starts and stops ComfyUI by itself in the background
 
+## What I did
+
+- **Set up the models:** downloaded and installed them, and got them running on a 12 GB graphics card
+- **Set up the workflows:** started from ComfyUI's templates and adjusted some of them
+- **Decided how the app works:** chat, images, video and 3D in one place, everything local and free, and phone access that needs a PIN and only works on home Wi-Fi
+- **Tested it:** used the app and decided what to change
+
+The code was written with Claude, an AI assistant.
+
 ## How it works
 
 The app is written in Python with PySide6. It sends image, video and 3D jobs to [ComfyUI](https://github.com/comfyanonymous/ComfyUI) and chat messages to Ollama, both running on the same PC.
@@ -30,10 +39,6 @@ The graphics card has 12 GB of memory, which isn't enough for every model at onc
 | Ollama chat | `studio/chat.py` |
 | Phone access | `studio/phone.py` |
 | Tests | `tests/test_studio.py` |
-
-## Who did what
-
-I chose the features, set up the models, tested the app and worked through the problems. The code was written with Claude, an AI assistant.
 
 ## Requirements
 
