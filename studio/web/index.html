@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-look="glass" data-comfy="starting">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: data:; media-src file:; style-src file: 'unsafe-inline'; script-src file:">
+<title>AI Studio</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="nothing">
+<div id="light"><i></i><i></i></div>
+<video id="live" muted loop playsinline></video>
+
+<div id="top">
+  <nav class="panel" aria-label="Pages">
+    <button data-page="create" aria-current="page" aria-label="Create"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9zM19 16v4M17 18h4"/></svg><span>Create</span></button>
+    <button data-page="chat" aria-label="Chat"><svg viewBox="0 0 24 24"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.6A7.5 7.5 0 1 1 20 12z"/></svg><span>Chat</span></button>
+    <button data-page="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></button>
+  </nav>
+  <div id="island" class="panel" data-s="ready" role="status">
+    <div class="ready"><i class="dot"></i><span id="comfyText">Starting</span></div>
+    <div class="busy"><i class="ring"></i><div class="stage"><b id="stageName"></b><small><span id="stepsPart">Step&nbsp;<span class="roll" id="step"></span>&nbsp;of&nbsp;<span id="of"></span>&nbsp;&nbsp;·&nbsp;&nbsp;</span><span id="minPart" style="display:flex"><span class="roll" id="min"></span>&nbsp;min&nbsp;</span><span class="roll" id="secs"></span>&nbsp;s</small></div><button class="stop" id="stop">Stop</button></div>
+    <div class="done"><img id="doneImg" alt=""><div class="stage"><b>Done</b><small id="doneTime"></small></div></div>
+  </div>
+</div>
+
+<main>
+  <section class="page on" id="create">
+    <div id="stage">
+      <div id="acts" class="panel"></div>
+    </div>
+    <div id="strip"><div class="side"></div><div id="recent" aria-label="Recent"></div><div class="side"><button id="pick">Select</button><button id="all" hidden>All</button><button id="delSel" class="danger" hidden>Delete</button></div></div>
+    <div class="bar panel">
+      <div class="halo"></div>
+      <div class="modes" id="modes"></div>
+      <div class="write"><textarea id="prompt" aria-label="Prompt"></textarea><div class="ghost"></div><i class="caret"></i></div>
+      <div class="tools">
+        <button class="pill" id="photo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Photo</button>
+        <div class="pic" id="pic" hidden></div>
+        <div class="hold" id="sizeBox"><button class="pill" id="size"></button><div class="pop" id="sizes"></div></div>
+        <div class="hold" id="lengthBox"><button class="pill" id="length"></button><div class="pop" id="lengths"></div></div>
+        <div class="hold" id="moreBox"><button class="pill" id="more" aria-label="More settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+          <div class="pop form">
+            <label id="improveRow">Let AI expand my prompt <button class="toggle" role="switch" id="improve" aria-label="Expand prompt"></button></label>
+            <label id="stepsRow">Steps <input type="number" id="nSteps" min="1" max="100"></label>
+            <label id="cfgRow">Prompt strength (CFG) <input type="number" id="cfg" min="1" max="12" step="0.5"></label>
+            <label>Seed <input id="seed" placeholder="Random" inputmode="numeric" style="width:150px"></label>
+            <label class="tall" id="negRow">Things to avoid <textarea id="negative"></textarea></label>
+          </div></div>
+        <button class="send" id="go">Generate</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="chat">
+    <div id="chats" class="panel"><button class="new" id="newChat"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New chat</button><div id="chatList"></div></div>
+    <div class="talk">
+      <div id="log"></div>
+      <div class="bar panel"><div class="halo"></div>
+        <div class="write"><textarea id="say" placeholder="Message" aria-label="Message"></textarea><div class="ghost"></div><i class="caret"></i></div>
+        <div class="tools">
+          <button class="pill" id="attach"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Photo</button><div class="pic" id="attached" hidden></div>
+          <div class="hold"><button class="pill" id="model">No model</button><div class="pop" id="models"></div></div>
+          <button class="pill" id="think" aria-pressed="false">Think first</button>
+          <button class="send" id="sendMsg">Send</button><button class="send stopit" id="stopMsg" hidden>Stop</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="settings"><div>
+    <h2>Settings</h2>
+    <div class="set panel"><div class="line" style="padding:0"><h3 style="margin:0">Look</h3><div class="segs" id="looks"><button data-l="clean">Clean</button><button data-l="glass">Glassy</button></div></div></div>
+    <div class="set panel"><h3>Theme</h3><div class="swatches" id="themes"></div></div>
+    <div class="set panel"><h3>Phone</h3>
+      <div class="line"><div>Use AI Studio from your phone<small>Home Wi-Fi only, while this window is open</small></div><button class="toggle" role="switch" id="phone" aria-label="Phone access"></button></div>
+      <div class="line" id="phoneOn"><div>Open this on your phone<small>On the same Wi-Fi as this PC</small></div><span class="big" id="address"></span></div>
+      <div class="line"><div>PIN<small>Changing it signs out every phone</small></div><div class="field"><input id="pin" inputmode="numeric" maxlength="12" aria-label="PIN" style="width:110px"><button class="btn" id="savePin">Save</button><button class="btn" id="forget">Sign out phones</button></div></div></div>
+    <div class="set panel"><h3>ComfyUI</h3>
+      <div class="line"><div>Start it with AI Studio<small>Runs hidden, and stops when you close the app</small></div><button class="toggle" role="switch" id="autostart" aria-label="Start ComfyUI"></button></div>
+      <div class="line"><div>Address</div><input id="url" aria-label="ComfyUI address" style="width:230px"></div></div>
+  </div></section>
+</main>
+<div id="toasts"></div>
+<dialog id="ask"><h2></h2><p></p><div><button id="no" autofocus>Cancel</button><button id="yes"></button></div></dialog>
+<script src="markdown.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

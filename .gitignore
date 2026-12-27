@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.cache/
+.claude/
+.comfyui_pid
+*.log
+chats/
+results/
+phone_uploads/
+AppThemes/

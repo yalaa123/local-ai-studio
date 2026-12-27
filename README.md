@@ -1,0 +1,45 @@
+# Local AI Studio
+
+A Windows desktop app that runs AI chat, image, video and 3D models on my own PC, in one window. No cloud services or API keys.
+
+## What it does
+
+- **Chat** with a local model through [Ollama](https://ollama.com)
+- **Text to image** with Z-Image Turbo
+- **Image editing** with FLUX 3 Klein
+- **Text or image to video** with Wan 2.2
+- **Image or text to 3D** with TRELLIS.2, with a built-in viewer
+- **Phone access** over home Wi-Fi, protected by a PIN
+- Starts and stops ComfyUI by itself in the background
+
+## How it works
+
+The app is written in Python with PySide6. It sends image, video and 3D jobs to [ComfyUI](https://github.com/comfyanonymous/ComfyUI) and chat messages to Ollama, both running on the same PC.
+
+The graphics card has 12 GB of memory, which isn't enough for every model at once. The app unloads the chat model before it generates an image or video, and frees ComfyUI's models before it loads the chat model.
+
+| Part | File |
+|---|---|
+| Main window | `studio/window.py`, `studio/web/` |
+| Settings for each model | `studio/modes.py` |
+| ComfyUI connection | `studio/comfy.py` |
+| Ollama chat | `studio/chat.py` |
+| Phone access | `studio/phone.py` |
+| Tests | `tests/test_studio.py` |
+
+## Who did what
+
+I chose the features, set up the models, tested the app and worked through the problems. The code was written with Claude, an AI assistant.
+
+## Requirements
+
+- Windows and an NVIDIA graphics card (built and tested on an RTX 5070 12 GB)
+- [ComfyUI](https://github.com/comfyanonymous/ComfyUI), installed in a folder called `ComfyUI` next to this one, with its own `venv`
+- [Ollama](https://ollama.com/download/windows) for chat
+- The model files, which are not included here. Their names are in `studio/workflows/`
+
+## Run it
+
+1. Run `setup.bat` once.
+2. For chat, run `ollama pull qwen3.5:9b`.
+3. Open `Start AI Studio.bat`.
